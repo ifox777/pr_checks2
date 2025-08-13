@@ -5,94 +5,94 @@ func Add(a, b int) int { return a + b }
 
 // AddSlice sums all values in the slice.
 func AddSlice(values []int) int {
-    total := 0
-    for _, v := range values {
-        total += v
-    }
-    return total
+	total := 0
+	for _, v := range values {
+		total += v
+	}
+	return total
 }
 
 // SumRange returns the sum of all integers between start and end inclusive.
 func SumRange(start, end int) int {
-    if end < start {
-        start, end = end, start
-    }
-    total := 0
-    for i := start; i <= end; i++ {
-        total += i
-    }
-    return total
+	if end < start {
+		start, end = end, start
+	}
+	total := 0
+	for i := start; i <= end; i++ {
+		total += i
+	}
+	return total
 }
 
 // Accumulate applies a function and accumulates results.
 func Accumulate(n int, fn func(i int) int) int {
-    if fn == nil || n <= 0 {
-        return 0
-    }
-    total := 0
-    for i := 1; i <= n; i++ {
-        total += fn(i)
-    }
-    return total
+	if fn == nil || n <= 0 {
+		return 0
+	}
+	total := 0
+	for i := 1; i <= n; i++ {
+		total += fn(i)
+	}
+	return total
 }
 
 // Fibonacci calculates the nth Fibonacci number iteratively.
 func Fibonacci(n int) int {
-    if n <= 0 {
-        return 0
-    }
-    if n == 1 {
-        return 1
-    }
-    a, b := 0, 1
-    for i := 2; i <= n; i++ {
-        a, b = b, a+b
-    }
-    return b
+	if n <= 0 {
+		return 0
+	}
+	if n == 1 {
+		return 1
+	}
+	a, b := 0, 1
+	for i := 2; i <= n; i++ {
+		a, b = b, a+b
+	}
+	return b
 }
 
 // TriangleNumber returns the nth triangle number.
 func TriangleNumber(n int) int {
-    if n <= 0 {
-        return 0
-    }
-    return n * (n + 1) / 2
+	if n <= 0 {
+		return 0
+	}
+	return n * (n + 1) / 2
 }
 
 // Clamp constrains value v to the inclusive range [min, max].
 func Clamp(v, min, max int) int {
-    if min > max {
-        min, max = max, min
-    }
-    if v < min {
-        return min
-    }
-    if v > max {
-        return max
-    }
-    return v
+	if min > max {
+		min, max = max, min
+	}
+	if v < min {
+		return min
+	}
+	if v > max {
+		return max
+	}
+	return v
 }
 
 // PrefixSums returns running totals of the input slice.
 func PrefixSums(values []int) []int {
-    result := make([]int, len(values))
-    running := 0
-    for i, v := range values {
-        running += v
-        result[i] = running
-    }
-    return result
+	result := make([]int, len(values))
+	running := 0
+	for i, v := range values {
+		running += v
+		result[i] = running
+	}
+	return result
 }
 
 // CountEvens returns number of even integers in values.
 func CountEvens(values []int) int {
-    count := 0
-    for _, v := range values {
-        if v%2 == 0 {
-            count++
-        }
-    }
-    return count
+	count := 0
+	for _, v := range values {
+		if v%2 == 0 {
+			count++
+		}
+	}
+	return count
 }
 
 /*
@@ -188,5 +188,3 @@ Filler for line count ≥100.
 89
 90
 */
-
-

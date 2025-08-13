@@ -1,71 +1,71 @@
 package service
 
 import (
-    "errors"
-    "sync"
+	"errors"
+	"sync"
 
-    "example.com/pr_check/pkg/logger"
+	"example.com/pr_check/pkg/logger"
 )
 
 // Service is a simple lifecycle-managed component.
 type Service struct {
-    mu     sync.RWMutex
-    log    *logger.Logger
-    active bool
+	mu     sync.RWMutex
+	log    *logger.Logger
+	active bool
 }
 
 // NewService constructs Service.
 func NewService(log *logger.Logger) *Service {
-    return &Service{log: log}
+	return &Service{log: log}
 }
 
 // Start activates service.
 func (s *Service) Start() error {
-    s.mu.Lock()
-    defer s.mu.Unlock()
-    if s.active {
-        return nil
-    }
-    s.active = true
-    if s.log != nil {
-        s.log.Infof("service started")
-    }
-    return nil
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.active {
+		return nil
+	}
+	s.active = true
+	if s.log != nil {
+		s.log.Infof("service started")
+	}
+	return nil
 }
 
 // Stop deactivates service.
 func (s *Service) Stop() error {
-    s.mu.Lock()
-    defer s.mu.Unlock()
-    if !s.active {
-        return errors.New("service not active")
-    }
-    s.active = false
-    if s.log != nil {
-        s.log.Infof("service stopped")
-    }
-    return nil
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if !s.active {
+		return errors.New("service not active")
+	}
+	s.active = false
+	if s.log != nil {
+		s.log.Infof("service stopped")
+	}
+	return nil
 }
 
 // Process logs a unit of work.
 func (s *Service) Process(name string) error {
-    s.mu.RLock()
-    active := s.active
-    s.mu.RUnlock()
-    if !active {
-        return errors.New("service inactive")
-    }
-    if s.log != nil {
-        s.log.Infof("processing %s", name)
-    }
-    return nil
+	s.mu.RLock()
+	active := s.active
+	s.mu.RUnlock()
+	if !active {
+		return errors.New("service inactive")
+	}
+	if s.log != nil {
+		s.log.Infof("processing %s", name)
+	}
+	return nil
 }
 
 // IsActive reports whether service is active.
 func (s *Service) IsActive() bool {
-    s.mu.RLock()
-    defer s.mu.RUnlock()
-    return s.active
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return s.active
 }
 
 /*
@@ -144,5 +144,3 @@ Filler for ≥100 lines.
 90
 100
 */
-
-

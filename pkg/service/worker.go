@@ -1,72 +1,72 @@
 package service
 
 import (
-    "context"
-    "sync"
+	"context"
+	"sync"
 )
 
 // WorkerPool is a minimal worker pool.
 type WorkerPool struct {
-    wg     sync.WaitGroup
-    tasks  chan func(context.Context)
-    cancel context.CancelFunc
+	wg     sync.WaitGroup
+	tasks  chan func(context.Context)
+	cancel context.CancelFunc
 }
 
 // NewWorkerPool creates a pool with n workers.
 func NewWorkerPool(n int) *WorkerPool {
-    if n <= 0 {
-        n = 1
-    }
-    ctx, cancel := context.WithCancel(context.Background())
-    p := &WorkerPool{tasks: make(chan func(context.Context), 1024), cancel: cancel}
-    for i := 0; i < n; i++ {
-        p.wg.Add(1)
-        go func() {
-            defer p.wg.Done()
-            for {
-                select {
-                case task, ok := <-p.tasks:
-                    if !ok {
-                        return
-                    }
-                    if task != nil {
-                        task(ctx)
-                    }
-                case <-ctx.Done():
-                    return
-                }
-            }
-        }()
-    }
-    return p
+	if n <= 0 {
+		n = 1
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	p := &WorkerPool{tasks: make(chan func(context.Context), 1024), cancel: cancel}
+	for i := 0; i < n; i++ {
+		p.wg.Add(1)
+		go func() {
+			defer p.wg.Done()
+			for {
+				select {
+				case task, ok := <-p.tasks:
+					if !ok {
+						return
+					}
+					if task != nil {
+						task(ctx)
+					}
+				case <-ctx.Done():
+					return
+				}
+			}
+		}()
+	}
+	return p
 }
 
 // Submit enqueues a task.
 func (p *WorkerPool) Submit(task func(context.Context)) {
-    if p == nil {
-        return
-    }
-    p.tasks <- task
+	if p == nil {
+		return
+	}
+	p.tasks <- task
 }
 
 // Close stops the pool.
 func (p *WorkerPool) Close() {
-    if p == nil {
-        return
-    }
-    if p.cancel != nil {
-        p.cancel()
-    }
-    close(p.tasks)
-    p.wg.Wait()
+	if p == nil {
+		return
+	}
+	if p.cancel != nil {
+		p.cancel()
+	}
+	close(p.tasks)
+	p.wg.Wait()
 }
 
 // Size returns current queue length.
 func (p *WorkerPool) Size() int {
-    if p == nil || p.tasks == nil {
-        return 0
-    }
-    return len(p.tasks)
+	if p == nil || p.tasks == nil {
+		return 0
+	}
+	return len(p.tasks)
 }
 
 /*
@@ -145,5 +145,3 @@ Filler for ≥100 lines.
 90
 100
 */
-
-

@@ -1,33 +1,33 @@
 package main
 
 import (
-    "fmt"
-    "time"
+	"fmt"
+	"time"
 
-    mathutil "example.com/pr_check/internal/mathutil"
-    "example.com/pr_check/internal/util"
-    "example.com/pr_check/pkg/logger"
-    "example.com/pr_check/pkg/service"
+	mathutil "example.com/pr_check/internal/mathutil"
+	"example.com/pr_check/internal/util"
+	"example.com/pr_check/pkg/logger"
+	"example.com/pr_check/pkg/service"
 )
 
 func main() {
-    log := logger.New()
-    srv := service.NewService(log)
+	log := logger.New()
+	srv := service.NewService(log)
 
-    if err := srv.Start(); err != nil {
-        panic(err)
-    }
+	if err := srv.Start(); err != nil {
+		panic(err)
+	}
 
-    msg := util.JoinWords([]string{"hello", "from", "service"})
-    sum := mathutil.Add(2, 3)
-    log.Infof("message=%s sum=%d time=%s", msg, sum, util.FormatRFC3339(util.NowUTC()))
+	msg := util.JoinWords([]string{"hello", "from", "service"})
+	sum := mathutil.Add(2, 3)
+	log.Infof("message=%s sum=%d time=%s", msg, sum, util.FormatRFC3339(util.NowUTC()))
 
-    _ = srv.Process("demo-task")
+	_ = srv.Process("demo-task")
 
-    time.Sleep(50 * time.Millisecond)
-    if err := srv.Stop(); err != nil {
-        fmt.Println("stop error:", err)
-    }
+	time.Sleep(50 * time.Millisecond)
+	if err := srv.Stop(); err != nil {
+		fmt.Println("stop error:", err)
+	}
 }
 
 /*
@@ -136,5 +136,3 @@ Filler lines for ≥100 lines requirement. These are comments and do not affect 
 102
 103
 */
-
-

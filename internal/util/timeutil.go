@@ -1,7 +1,7 @@
 package util
 
 import (
-    "time"
+	"time"
 )
 
 // NowUTC returns current time in UTC.
@@ -15,35 +15,35 @@ func SleepMillis(ms int) { time.Sleep(time.Duration(ms) * time.Millisecond) }
 
 // Retry retries fn up to attempts with delay.
 func Retry(attempts int, delay time.Duration, fn func() error) error {
-    if attempts <= 0 {
-        return nil
-    }
-    if fn == nil {
-        return nil
-    }
-    var last error
-    for i := 0; i < attempts; i++ {
-        if err := fn(); err == nil {
-            return nil
-        } else {
-            last = err
-            time.Sleep(delay)
-        }
-    }
-    return last
+	if attempts <= 0 {
+		return nil
+	}
+	if fn == nil {
+		return nil
+	}
+	var last error
+	for i := 0; i < attempts; i++ {
+		if err := fn(); err == nil {
+			return nil
+		} else {
+			last = err
+			time.Sleep(delay)
+		}
+	}
+	return last
 }
 
 // Jitter returns a duration with +/- delta around base.
 func Jitter(base, delta time.Duration, pick func() int64) time.Duration {
-    if pick == nil {
-        return base
-    }
-    sign := pick()%2 == 0
-    diff := time.Duration(pick()%int64(delta + 1))
-    if sign {
-        return base + diff
-    }
-    return base - diff
+	if pick == nil {
+		return base
+	}
+	sign := pick()%2 == 0
+	diff := time.Duration(pick() % int64(delta+1))
+	if sign {
+		return base + diff
+	}
+	return base - diff
 }
 
 /*
@@ -129,5 +129,3 @@ Padding comments for ≥100 lines requirement.
 79
 80
 */
-
-

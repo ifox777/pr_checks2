@@ -4,62 +4,62 @@ import "strings"
 
 // JoinWords joins words with a single space.
 func JoinWords(words []string) string {
-    if len(words) == 0 {
-        return ""
-    }
-    var trimmed []string
-    for _, w := range words {
-        t := strings.TrimSpace(w)
-        if t != "" {
-            trimmed = append(trimmed, t)
-        }
-    }
-    return strings.Join(trimmed, " ")
+	if len(words) == 0 {
+		return ""
+	}
+	var trimmed []string
+	for _, w := range words {
+		t := strings.TrimSpace(w)
+		if t != "" {
+			trimmed = append(trimmed, t)
+		}
+	}
+	return strings.Join(trimmed, " ")
 }
 
 // Reverse returns reversed string (by bytes).
 func Reverse(s string) string {
-    b := []byte(s)
-    i, j := 0, len(b)-1
-    for i < j {
-        b[i], b[j] = b[j], b[i]
-        i++
-        j--
-    }
-    return string(b)
+	b := []byte(s)
+	i, j := 0, len(b)-1
+	for i < j {
+		b[i], b[j] = b[j], b[i]
+		i++
+		j--
+	}
+	return string(b)
 }
 
 // IsPalindrome checks if s reads the same forwards and backwards (by bytes).
 func IsPalindrome(s string) bool {
-    return s == Reverse(s)
+	return s == Reverse(s)
 }
 
 // SplitWords splits by whitespace and trims results.
 func SplitWords(s string) []string {
-    parts := strings.Fields(s)
-    out := make([]string, 0, len(parts))
-    for _, p := range parts {
-        t := strings.TrimSpace(p)
-        if t != "" {
-            out = append(out, t)
-        }
-    }
-    return out
+	parts := strings.Fields(s)
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		t := strings.TrimSpace(p)
+		if t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 // RepeatJoin joins word repeated n times with sep.
 func RepeatJoin(word string, n int, sep string) string {
-    if n <= 0 {
-        return ""
-    }
-    if n == 1 {
-        return word
-    }
-    parts := make([]string, n)
-    for i := range parts {
-        parts[i] = word
-    }
-    return strings.Join(parts, sep)
+	if n <= 0 {
+		return ""
+	}
+	if n == 1 {
+		return word
+	}
+	parts := make([]string, n)
+	for i := range parts {
+		parts[i] = word
+	}
+	return strings.Join(parts, sep)
 }
 
 /*
@@ -145,5 +145,3 @@ Padding comments for ≥100 lines requirement.
 79
 80
 */
-
-

@@ -5,60 +5,60 @@ func Subtract(a, b int) int { return a - b }
 
 // SubSlice subtracts each value by dec.
 func SubSlice(values []int, dec int) []int {
-    out := make([]int, len(values))
-    for i, v := range values {
-        out[i] = v - dec
-    }
-    return out
+	out := make([]int, len(values))
+	for i, v := range values {
+		out[i] = v - dec
+	}
+	return out
 }
 
 // Decrement decreases n times from start by step.
 func Decrement(start, times, step int) int {
-    if times <= 0 {
-        return start
-    }
-    if step == 0 {
-        step = 1
-    }
-    result := start
-    for i := 0; i < times; i++ {
-        result -= step
-    }
-    return result
+	if times <= 0 {
+		return start
+	}
+	if step == 0 {
+		step = 1
+	}
+	result := start
+	for i := 0; i < times; i++ {
+		result -= step
+	}
+	return result
 }
 
 // DifferenceAbs returns |a-b|.
 func DifferenceAbs(a, b int) int {
-    if a >= b {
-        return a - b
-    }
-    return b - a
+	if a >= b {
+		return a - b
+	}
+	return b - a
 }
 
 // RangeDiff computes pairwise differences of adjacent elements.
 func RangeDiff(values []int) []int {
-    if len(values) == 0 {
-        return nil
-    }
-    out := make([]int, 0, len(values)-1)
-    for i := 1; i < len(values); i++ {
-        out = append(out, values[i]-values[i-1])
-    }
-    return out
+	if len(values) == 0 {
+		return nil
+	}
+	out := make([]int, 0, len(values)-1)
+	for i := 1; i < len(values); i++ {
+		out = append(out, values[i]-values[i-1])
+	}
+	return out
 }
 
 // Min returns the smallest integer from slice, ok=false if empty.
 func Min(values []int) (min int, ok bool) {
-    if len(values) == 0 {
-        return 0, false
-    }
-    m := values[0]
-    for _, v := range values[1:] {
-        if v < m {
-            m = v
-        }
-    }
-    return m, true
+	if len(values) == 0 {
+		return 0, false
+	}
+	m := values[0]
+	for _, v := range values[1:] {
+		if v < m {
+			m = v
+		}
+	}
+	return m, true
 }
 
 /*
@@ -143,5 +143,3 @@ Filler to ensure ≥100 lines.
 78
 79
 */
-
-
